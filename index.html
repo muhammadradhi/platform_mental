@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCalm - Aplikasi Kesehatan Mental</title>
+    <link rel="stylesheet" href="desain.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="lotus">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="lotus-center"></div>
+            </div>
+            <p>Memuat ketenangan...</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigateTo('home')">
+                <i class="fas fa-spa"></i>
+                <span>MindCalm</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active" data-page="home" onclick="navigateTo('home')">
+                    <i class="fas fa-home"></i> Beranda
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="about" onclick="navigateTo('about')">
+                    <i class="fas fa-heart"></i> Tentang
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="features" onclick="navigateTo('features')">
+                    <i class="fas fa-star"></i> Fitur
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="mood" onclick="navigateTo('mood')">
+                    <i class="fas fa-smile"></i> Mood Tracker
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="breathing" onclick="navigateTo('breathing')">
+                    <i class="fas fa-lungs"></i> Pernapasan
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="journal" onclick="navigateTo('journal')">
+                    <i class="fas fa-book-open"></i> Jurnal
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="resources" onclick="navigateTo('resources')">
+                    <i class="fas fa-book-medical"></i> Sumber
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="contact" onclick="navigateTo('contact')">
+                    <i class="fas fa-envelope"></i> Kontak
+                </a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Ganti Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn-emergency" onclick="showEmergencyModal()">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Darurat</span>
+                </button>
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== PAGE: HOME ===================== -->
+    <main class="page-content" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt"></i> Aplikasi Kesehatan Mental #1 Indonesia
+                    </div>
+                    <h1>Jaga Kesehatan <span class="gradient-text">Mentalmu</span> Setiap Hari</h1>
+                    <p>MindCalm adalah teman perjalanan kesehatan mentalmu. Dengan fitur tracking mood, latihan pernapasan, jurnal harian, dan sumber edukasi — semuanya dalam genggamanmu.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('mood')">
+                            <i class="fas fa-rocket"></i> Mulai Sekarang
+                        </button>
+                        <button class="btn btn-outline" onclick="navigateTo('about')">
+                            <i class="fas fa-play-circle"></i> Pelajari Lebih
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-target="50000">0</span>+
+                            <span class="stat-label">Pengguna Aktif</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="4.9" data-decimal="true">0</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="100">0</span>+
+                            <span class="stat-label">Konten Edukasi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <div class="avatar-group">
+                                <div class="avatar" style="background: linear-gradient(135deg, #a8d8ea, #aa96da);">😊</div>
+                                <div class="avatar" style="background: linear-gradient(135deg, #fcbad3, #aa96da);">🧘</div>
+                                <div class="avatar" style="background: linear-gradient(135deg, #d4a5a5, #aa96da);">💆</div>
+                            </div>
+                            <span>+50K pengguna bahagia</span>
+                        </div>
+                        <div class="hero-card-body">
+                            <div class="mood-preview">
+                                <div class="mood-day">Sen</div>
+                                <div class="mood-day active" style="background: #a8e6cf;">😄</div>
+                                <div class="mood-day">Sel</div>
+                                <div class="mood-day active" style="background: #ffd3b6;">🙂</div>
+                                <div class="mood-day">Rab</div>
+                                <div class="mood-day active" style="background: #a8e6cf;">😊</div>
+                                <div class="mood-day">Kam</div>
+                                <div class="mood-day active" style="background: #dcedc1;">😌</div>
+                                <div class="mood-day">Jum</div>
+                                <div class="mood-day active" style="background: #ffd3b6;">😃</div>
+                            </div>
+                        </div>
+                        <div class="hero-card-footer">
+                            <div class="streak">
+                                <i class="fas fa-fire"></i>
+                                <span>7 hari streak!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span>Gulir ke bawah</span>
+            </div>
+        </section>
+
+        <!-- Quick Features -->
+        <section class="quick-features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Kenapa MindCalm?</span>
+                    <h2>Semua yang Kamu Butuhkan untuk <span class="gradient-text">Kesehatan Mental</span></h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="navigateTo('mood')">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">
+                            <i class="fas fa-smile-beam"></i>
+                        </div>
+                        <h3>Mood Tracker</h3>
+                        <p>Lacak perasaanmu setiap hari dan lihat pola emosimu berkembang.</p>
+                        <span class="feature-link">Coba sekarang <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" onclick="navigateTo('breathing')">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #a8d8ea, #dcedc1);">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h3>Latihan Pernapasan</h3>
+                        <p>Teknik pernapasan terpandu untuk meredakan kecemasan dan stres.</p>
+                        <span class="feature-link">Mulai latihan <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" onclick="navigateTo('journal')">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3>Jurnal Harian</h3>
+                        <p>Tulis pikiran dan perasaanmu dalam ruang yang aman dan privat.</p>
+                        <span class="feature-link">Mulai menulis <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" onclick="navigateTo('resources')">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #aa96da, #fcbad3);">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Edukasi Mental</h3>
+                        <p>Artikel dan panduan dari profesional kesehatan mental terpercaya.</p>
+                        <span class="feature-link">Baca sekarang <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Testimoni</span>
+                    <h2>Kata Mereka yang Sudah <span class="gradient-text">Merasakan Manfaatnya</span></h2>
+                </div>
+                <div class="testimonial-slider" id="testimonialSlider">
+                    <div class="testimonial-track">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"MindCalm benar-benar mengubah hidup saya. Mood tracker membantu saya memahami pola emosi saya dan latihan pernapasan sangat efektif saat panik."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">SA</div>
+                                <div>
+                                    <strong>Sarah A.</strong>
+                                    <span>Pengguna sejak 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"Sebagai mahasiswa yang sering stres, jurnal harian di MindCalm sangat membantu. Saya bisa menumpahkan semua pikiran saya di sini."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #a8d8ea, #aa96da);">RP</div>
+                                <div>
+                                    <strong>Rizky P.</strong>
+                                    <span>Pengguna sejak 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p>"Aplikasi yang sangat calming! Desainnya nyaman di mata dan fiturnya lengkap. Sangat direkomendasikan untuk siapapun yang peduli kesehatan mental."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">DM</div>
+                                <div>
+                                    <strong>Diana M.</strong>
+                                    <span>Pengguna sejak 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"Fitur pernapasan 4-7-8 sangat membantu saya tidur lebih nyenyak. Terima kasih MindCalm! Sekarang saya bisa tidur tanpa obat."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #d4a5a5, #aa96da);">BH</div>
+                                <div>
+                                    <strong>Budi H.</strong>
+                                    <span>Pengguna sejak 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-controls">
+                        <button class="testimonial-btn prev" onclick="slideTestimonial(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="testimonial-dots" id="testimonialDots"></div>
+                        <button class="testimonial-btn next" onclick="slideTestimonial(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Quote -->
+        <section class="daily-quote">
+            <div class="container">
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <blockquote id="dailyQuote">"Kamu tidak harus mengontrol semua pikiranmu. Kamu hanya perlu belajar untuk tidak membiarkannya mengontrolmu."</blockquote>
+                    <cite id="quoteAuthor">— Dan Harris</cite>
+                    <button class="btn btn-sm btn-outline-light" onclick="newQuote()">
+                        <i class="fas fa-sync-alt"></i> Kutipan Baru
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: ABOUT ===================== -->
+    <main class="page-content" id="page-about" style="display:none;">
+        <section class="page-hero about-hero">
+            <div class="container">
+                <span class="section-tag">Tentang Kami</span>
+                <h1>Kenali <span class="gradient-text">MindCalm</span></h1>
+                <p>Kami percaya setiap orang berhak mendapatkan dukungan kesehatan mental yang mudah diakses dan berkualitas.</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <div class="about-illustration">
+                            <div class="illust-circle"></div>
+                            <i class="fas fa-heart-pulse main-icon"></i>
+                            <div class="floating-icon icon-1"><i class="fas fa-brain"></i></div>
+                            <div class="floating-icon icon-2"><i class="fas fa-hand-holding-heart"></i></div>
+                            <div class="floating-icon icon-3"><i class="fas fa-seedling"></i></div>
+                            <div class="floating-icon icon-4"><i class="fas fa-sun"></i></div>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h2>Misi Kami</h2>
+                        <p>MindCalm lahir dari keprihatinan akan meningkatnya masalah kesehatan mental di Indonesia. Kami ingin menciptakan ruang aman dimana setiap orang bisa belajar, memahami, dan mengelola kesehatan mental mereka sendiri.</p>
+                        <p>Dengan pendekatan yang berbasis sains dan desain yang menenangkan, kami menyediakan alat-alat praktis yang bisa digunakan kapan saja, di mana saja.</p>
+                        <div class="about-values">
+                            <div class="value-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h4>Privasi Terjamin</h4>
+                                    <p>Data pribadimu aman dan terenkripsi</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <h4>Berbasis Komunitas</h4>
+                                    <p>Dibangun bersama profesional kesehatan mental</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <h4>Akses Gratis</h4>
+                                    <p>Fitur dasar tersedia untuk semua orang</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Tim Kami</span>
+                    <h2>Orang-Orang di Balik <span class="gradient-text">MindCalm</span></h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Dr. Anisa Rahma</h3>
+                        <span class="team-role">Psikolog Klinis</span>
+                        <p>15 tahun pengalaman dalam kesehatan mental dan pengembangan aplikasi digital.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar" style="background: linear-gradient(135deg, #a8d8ea, #aa96da);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Fajar Pratama</h3>
+                        <span class="team-role">Lead Developer</span>
+                        <p>Full-stack developer dengan passion di health-tech dan user experience.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Maya Putri</h3>
+                        <span class="team-role">UI/UX Designer</span>
+                        <p>Desainer yang percaya bahwa desain yang baik bisa menyembuhkan.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar" style="background: linear-gradient(135deg, #aa96da, #fcbad3);">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3>Dr. Reza Hakim</h3>
+                        <span class="team-role">Psikiater</span>
+                        <p>Spesialis kecemasan dan depresi, konsultan konten edukasi MindCalm.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: FEATURES ===================== -->
+    <main class="page-content" id="page-features" style="display:none;">
+        <section class="page-hero features-hero">
+            <div class="container">
+                <span class="section-tag">Fitur Lengkap</span>
+                <h1>Semua Fitur <span class="gradient-text">MindCalm</span></h1>
+                <p>Fitur-fitur yang dirancang khusus untuk mendukung perjalanan kesehatan mentalmu.</p>
+            </div>
+        </section>
+
+        <section class="features-detail">
+            <div class="container">
+                <div class="feature-detail-item" data-aos="fade-up">
+                    <div class="feature-detail-icon" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-detail-text">
+                        <h3>📊 Mood Tracker Cerdas</h3>
+                        <p>Catat perasaanmu setiap hari dengan emoji yang intuitif. Sistem kami akan menganalisis pola emosimu dan memberikan insight personal. Lihat grafik mood mingguan dan bulananmu.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Catat mood harian dengan 12 emoji</li>
+                            <li><i class="fas fa-check-circle"></i> Grafik analisis pola emosi</li>
+                            <li><i class="fas fa-check-circle"></i> Notifikasi pengingat harian</li>
+                            <li><i class="fas fa-check-circle"></i> Export data ke PDF</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('mood')">Coba Mood Tracker</button>
+                    </div>
+                </div>
+
+                <div class="feature-detail-item reverse" data-aos="fade-up">
+                    <div class="feature-detail-icon" style="background: linear-gradient(135deg, #a8d8ea, #dcedc1);">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <div class="feature-detail-text">
+                        <h3>🌬️ Latihan Pernapasan</h3>
+                        <p>Berbagai teknik pernapasan terpandu dengan animasi visual yang menenangkan. Dari teknik 4-7-8 hingga box breathing, semuanya bisa kamu lakukan dalam hitungan menit.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Teknik 4-7-8 untuk relaksasi</li>
+                            <li><i class="fas fa-check-circle"></i> Box breathing untuk fokus</li>
+                            <li><i class="fas fa-check-circle"></i> Diaphragmatic breathing</li>
+                            <li><i class="fas fa-check-circle"></i> Animasi panduan visual</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('breathing')">Mulai Latihan</button>
+                    </div>
+                </div>
+
+                <div class="feature-detail-item" data-aos="fade-up">
+                    <div class="feature-detail-icon" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="feature-detail-text">
+                        <h3>📝 Jurnal Harian</h3>
+                        <p>Ruang privat untuk menuliskan pikiran, perasaan, dan refleksi harianmu. Dilengkapi prompt harian dan template untuk membantumu memulai menulis.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Prompt jurnal harian</li>
+                            <li><i class="fas fa-check-circle"></i> Template refleksi mingguan</li>
+                            <li><i class="fas fa-check-circle"></i> Pencarian & filter entri</li>
+                            <li><i class="fas fa-check-circle"></i> Enkripsi end-to-end</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('journal')">Mulai Menulis</button>
+                    </div>
+                </div>
+
+                <div class="feature-detail-item reverse" data-aos="fade-up">
+                    <div class="feature-detail-icon" style="background: linear-gradient(135deg, #aa96da, #fcbad3);">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="feature-detail-text">
+                        <h3>🔔 Pengingat & Reminder</h3>
+                        <p>Jangan lewatkan momen self-care-mu. Atur pengingat untuk minum obat, meditasi, journaling, atau sekadar menarik napas dalam.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Pengingat customizable</li>
+                            <li><i class="fas fa-check-circle"></i> Notifikasi motivasi harian</li>
+                            <li><i class="fas fa-check-circle"></i> Reminder minum obat</li>
+                            <li><i class="fas fa-check-circle"></i> Gentle alarm untuk meditasi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-detail-item" data-aos="fade-up">
+                    <div class="feature-detail-icon" style="background: linear-gradient(135deg, #d4a5a5, #aa96da);">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="feature-detail-text">
+                        <h3>🎵 Soundscape & Musik Relaksasi</h3>
+                        <p>Koleksi suara alam, musik ambient, dan white noise untuk membantumu rileks, fokus, atau tidur lebih nyenyak.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> 50+ suara alam</li>
+                            <li><i class="fas fa-check-circle"></i> Musik ambient & lo-fi</li>
+                            <li><i class="fas fa-check-circle"></i> Timer tidur otomatis</li>
+                            <li><i class="fas fa-check-circle"></i> Mix custom sounds</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: MOOD TRACKER ===================== -->
+    <main class="page-content" id="page-mood" style="display:none;">
+        <section class="page-hero mood-hero">
+            <div class="container">
+                <span class="section-tag">Mood Tracker</span>
+                <h1>Bagaimana <span class="gradient-text">Perasaanmu</span> Hari Ini?</h1>
+                <p>Pilih emoji yang paling menggambarkan perasaanmu saat ini.</p>
+            </div>
+        </section>
+
+        <section class="mood-tracker-section">
+            <div class="container">
+                <!-- Mood Selector -->
+                <div class="mood-selector-card">
+                    <h3>Pilih Mood Kamu</h3>
+                    <div class="mood-options" id="moodOptions">
+                        <button class="mood-btn" data-mood="amazing" data-label="Luar Biasa!" data-emoji="🤩" onclick="selectMood(this)">
+                            <span class="mood-emoji">🤩</span>
+                            <span class="mood-label">Luar Biasa</span>
+                        </button>
+                        <button class="mood-btn" data-mood="happy" data-label="Bahagia" data-emoji="😊" onclick="selectMood(this)">
+                            <span class="mood-emoji">😊</span>
+                            <span class="mood-label">Bahagia</span>
+                        </button>
+                        <button class="mood-btn" data-mood="good" data-label="Baik" data-emoji="🙂" onclick="selectMood(this)">
+                            <span class="mood-emoji">🙂</span>
+                            <span class="mood-label">Baik</span>
+                        </button>
+                        <button class="mood-btn" data-mood="okay" data-label="Biasa Saja" data-emoji="😐" onclick="selectMood(this)">
+                            <span class="mood-emoji">😐</span>
+                            <span class="mood-label">Biasa Saja</span>
+                        </button>
+                        <button class="mood-btn" data-mood="sad" data-label="Sedih" data-emoji="😢" onclick="selectMood(this)">
+                            <span class="mood-emoji">😢</span>
+                            <span class="mood-label">Sedih</span>
+                        </button>
+                        <button class="mood-btn" data-mood="anxious" data-label="Cemas" data-emoji="😰" onclick="selectMood(this)">
+                            <span class="mood-emoji">😰</span>
+                            <span class="mood-label">Cemas</span>
+                        </button>
+                        <button class="mood-btn" data-mood="angry" data-label="Marah" data-emoji="😠" onclick="selectMood(this)">
+                            <span class="mood-emoji">😠</span>
+                            <span class="mood-label">Marah</span>
+                        </button>
+                        <button class="mood-btn" data-mood="tired" data-label="Lelah" data-emoji="😴" onclick="selectMood(this)">
+                            <span class="mood-emoji">😴</span>
+                            <span class="mood-label">Lelah</span>
+                        </button>
+                    </div>
+                    <div class="mood-note-section" id="moodNoteSection" style="display:none;">
+                        <label for="moodNote">Ceritakan lebih lanjut (opsional):</label>
+                        <textarea id="moodNote" rows="3" placeholder="Apa yang membuatmu merasa seperti ini hari ini?"></textarea>
+                        <button class="btn btn-primary" onclick="saveMood()">
+                            <i class="fas fa-save"></i> Simpan Mood
+                        </button>
+                    </div>
+                    <div class="mood-response" id="moodResponse" style="display:none;"></div>
+                </div>
+
+                <!-- Mood History -->
+                <div class="mood-history-card">
+                    <h3><i class="fas fa-history"></i> Riwayat Mood</h3>
+                    <div class="mood-calendar" id="moodCalendar"></div>
+                    <div class="mood-chart-container">
+                        <h4>Grafik Mood 7 Hari Terakhir</h4>
+                        <div class="mood-chart" id="moodChart"></div>
+                    </div>
+                    <div class="mood-stats">
+                        <div class="mood-stat">
+                            <span class="mood-stat-emoji">😊</span>
+                            <span class="mood-stat-label">Mood Terbanyak</span>
+                            <span class="mood-stat-value" id="topMood">-</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-stat-emoji">🔥</span>
+                            <span class="mood-stat-label">Streak</span>
+                            <span class="mood-stat-value" id="moodStreak">0 hari</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-stat-emoji">📅</span>
+                            <span class="mood-stat-label">Total Entri</span>
+                            <span class="mood-stat-value" id="totalEntries">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: BREATHING ===================== -->
+    <main class="page-content" id="page-breathing" style="display:none;">
+        <section class="page-hero breathing-hero">
+            <div class="container">
+                <span class="section-tag">Latihan Pernapasan</span>
+                <h1>Tarik Napas, <span class="gradient-text">Lepaskan Stres</span></h1>
+                <p>Ikuti irama lingkaran di bawah ini. Tarik napas saat membesar, hembuskan saat mengecil.</p>
+            </div>
+        </section>
+
+        <section class="breathing-section">
+            <div class="container">
+                <div class="breathing-controls">
+                    <div class="breathing-mode-selector">
+                        <button class="mode-btn active" data-mode="4-7-8" onclick="setBreathingMode('4-7-8')">
+                            <i class="fas fa-bed"></i> 4-7-8 Relaksasi
+                        </button>
+                        <button class="mode-btn" data-mode="box" onclick="setBreathingMode('box')">
+                            <i class="fas fa-square"></i> Box Breathing
+                        </button>
+                        <button class="mode-btn" data-mode="calm" onclick="setBreathingMode('calm')">
+                            <i class="fas fa-leaf"></i> Calm Breathing
+                        </button>
+                    </div>
+                </div>
+
+                <div class="breathing-circle-container">
+                    <div class="breathing-circle" id="breathingCircle">
+                        <div class="breathing-text" id="breathingText">Siap?</div>
+                        <div class="breathing-timer" id="breathingTimer"></div>
+                    </div>
+                    <div class="breathing-instruction" id="breathingInstruction">
+                        Tekan mulai untuk memulai latihan pernapasan
+                    </div>
+                </div>
+
+                <div class="breathing-actions">
+                    <button class="btn btn-primary btn-lg" id="breathStartBtn" onclick="startBreathing()">
+                        <i class="fas fa-play"></i> Mulai
+                    </button>
+                    <button class="btn btn-outline" id="breathResetBtn" onclick="resetBreathing()" style="display:none;">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div class="breathing-info">
+                    <div class="breathing-info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h4>Teknik 4-7-8</h4>
+                        <p>Tarik napas 4 detik, tahan 7 detik, hembuskan 8 detik. Teknik ini membantu mengaktifkan sistem saraf parasimpatik untuk relaksasi mendalam.</p>
+                    </div>
+                    <div class="breathing-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Tips</h4>
+                        <ul>
+                            <li>Duduk atau berbaring dengan nyaman</li>
+                            <li>Tutup mata untuk fokus lebih baik</li>
+                            <li>Jangan memaksakan diri, ikuti ritmemu</li>
+                            <li>Lakukan 4 siklus untuk hasil optimal</li>
+                            <li>Konsisten setiap hari untuk manfaat maksimal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: JOURNAL ===================== -->
+    <main class="page-content" id="page-journal" style="display:none;">
+        <section class="page-hero journal-hero">
+            <div class="container">
+                <span class="section-tag">Jurnal Harian</span>
+                <h1>Ruang Aman untuk <span class="gradient-text">Bercerita</span></h1>
+                <p>Tulis pikiran dan perasaanmu. Semua yang kamu tulis hanya bisa dilihat olehmu.</p>
+            </div>
+        </section>
+
+        <section class="journal-section">
+            <div class="container">
+                <div class="journal-layout">
+                    <!-- Journal Editor -->
+                    <div class="journal-editor">
+                        <h3><i class="fas fa-pen"></i> Tulis Jurnal Baru</h3>
+                        <div class="journal-prompt" id="journalPrompt">
+                            <i class="fas fa-lightbulb"></i>
+                            <span id="promptText">Apa hal yang paling kamu syukuri hari ini?</span>
+                            <button class="btn btn-sm btn-outline" onclick="newPrompt()">
+                                <i class="fas fa-sync-alt"></i> Prompt Baru
+                            </button>
+                        </div>
+                        <div class="editor-toolbar">
+                            <button class="toolbar-btn" title="Bold" onclick="formatText('bold')"><i class="fas fa-bold"></i></button>
+                            <button class="toolbar-btn" title="Italic" onclick="formatText('italic')"><i class="fas fa-italic"></i></button>
+                            <button class="toolbar-btn" title="Underline" onclick="formatText('underline')"><i class="fas fa-underline"></i></button>
+                            <button class="toolbar-btn" title="List" onclick="formatText('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+                            <button class="toolbar-btn" title="Mood" onclick="insertMoodEmoji()">😊</button>
+                        </div>
+                        <div class="journal-textarea" id="journalEditor" contenteditable="true" placeholder="Mulai menulis di sini..."></div>
+                        <div class="journal-actions">
+                            <div class="journal-tags">
+                                <button class="tag-btn" onclick="addTag('syukur')">#syukur</button>
+                                <button class="tag-btn" onclick="addTag('refleksi')">#refleksi</button>
+                                <button class="tag-btn" onclick="addTag('tujuan')">#tujuan</button>
+                                <button class="tag-btn" onclick="addTag('emosi')">#emosi</button>
+                                <button class="tag-btn" onclick="addTag('ide')">#ide</button>
+                            </div>
+                            <div class="journal-save-actions">
+                                <button class="btn btn-outline" onclick="clearJournal()">
+                                    <i class="fas fa-eraser"></i> Bersihkan
+                                </button>
+                                <button class="btn btn-primary" onclick="saveJournal()">
+                                    <i class="fas fa-save"></i> Simpan Jurnal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="journal-save-response" id="journalSaveResponse"></div>
+                    </div>
+
+                    <!-- Journal Entries -->
+                    <div class="journal-entries">
+                        <h3><i class="fas fa-book"></i> Jurnal Sebelumnya</h3>
+                        <div class="journal-filter">
+                            <input type="text" id="journalSearch" placeholder="Cari jurnal..." oninput="filterJournals()">
+                            <select id="journalFilterTag" onchange="filterJournals()">
+                                <option value="">Semua Tag</option>
+                                <option value="syukur">#syukur</option>
+                                <option value="refleksi">#refleksi</option>
+                                <option value="tujuan">#tujuan</option>
+                                <option value="emosi">#emosi</option>
+                                <option value="ide">#ide</option>
+                            </select>
+                        </div>
+                        <div class="entries-list" id="entriesList">
+                            <div class="empty-state">
+                                <i class="fas fa-book-open"></i>
+                                <p>Belum ada jurnal. Mulai menulis hari ini!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: RESOURCES ===================== -->
+    <main class="page-content" id="page-resources" style="display:none;">
+        <section class="page-hero resources-hero">
+            <div class="container">
+                <span class="section-tag">Sumber Daya</span>
+                <h1>Pusat <span class="gradient-text">Edukasi Mental</span></h1>
+                <p>Artikel, panduan, dan sumber terpercaya tentang kesehatan mental.</p>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <div class="container">
+                <div class="resource-categories">
+                    <button class="cat-btn active" onclick="filterResources('all', this)">Semua</button>
+                    <button class="cat-btn" onclick="filterResources('anxiety', this)">Kecemasan</button>
+                    <button class="cat-btn" onclick="filterResources('depression', this)">Depresi</button>
+                    <button class="cat-btn" onclick="filterResources('stress', this)">Stres</button>
+                    <button class="cat-btn" onclick="filterResources('sleep', this)">Tidur</button>
+                    <button class="cat-btn" onclick="filterResources('selfcare', this)">Self-Care</button>
+                </div>
+
+                <div class="resources-grid" id="resourcesGrid">
+                    <div class="resource-card" data-category="anxiety">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Kecemasan</span>
+                            <h3>Memahami Anxiety: Ketika Khawatir Berlebihan</h3>
+                            <p>Kenali perbedaan antara kecemasan normal dan gangguan kecemasan. Pelajari gejala dan cara mengelolanya.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 5 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Dr. Anisa Rahma</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('anxiety1')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="depression">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #a8d8ea, #aa96da);">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Depresi</span>
+                            <h3>Depresi Bukan Tanda Kelemahan</h3>
+                            <p>Depresi adalah kondisi medis yang nyata. Kenali tanda-tandanya dan ketahui bahwa meminta bantuan itu berani.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 7 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Dr. Reza Hakim</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('depression1')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="stress">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Stres</span>
+                            <h3>10 Cara Efektif Mengelola Stres Harian</h3>
+                            <p>Dari teknik pernapasan hingga time management, pelajari cara-cara praktis untuk mengurangi stres dalam hidupmu.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 6 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Tim MindCalm</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('stress1')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="sleep">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #aa96da, #fcbad3);">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Tidur</span>
+                            <h3>Hygiene Tidur: Rahasia Tidur Nyenyak</h3>
+                            <p>Panduan lengkap untuk meningkatkan kualitas tidurmu. Dari rutinitas malam hingga lingkungan tidur yang ideal.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 8 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Dr. Anisa Rahma</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('sleep1')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="selfcare">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #d4a5a5, #aa96da);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Self-Care</span>
+                            <h3>Self-Care Bukan Sekadar Masker Wajah</h3>
+                            <p>Self-care yang sesungguhnya mencakup kesehatan mental, emosional, dan fisik. Pelajari cara membangun rutinitas self-care yang bermakna.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 5 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Maya Putri</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('selfcare1')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-card" data-category="anxiety">
+                        <div class="resource-image" style="background: linear-gradient(135deg, #a8e6cf, #a8d8ea);">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <div class="resource-content">
+                            <span class="resource-tag">Kecemasan</span>
+                            <h3>Grounding Techniques: 5-4-3-2-1</h3>
+                            <p>Teknik grounding sederhana yang bisa dilakukan kapan saja saat serangan panik atau kecemasan melanda.</p>
+                            <div class="resource-meta">
+                                <span><i class="fas fa-clock"></i> 3 menit baca</span>
+                                <span><i class="fas fa-user-md"></i> Dr. Reza Hakim</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showResourceModal('anxiety2')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PAGE: CONTACT ===================== -->
+    <main class="page-content" id="page-contact" style="display:none;">
+        <section class="page-hero contact-hero">
+            <div class="container">
+                <span class="section-tag">Hubungi Kami</span>
+                <h1>Kami Siap <span class="gradient-text">Mendengarkan</span></h1>
+                <p>Punya pertanyaan, saran, atau butuh bantuan? Jangan ragu untuk menghubungi kami.</p>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Informasi Kontak</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #a8e6cf, #dcedc1);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>hello@mindcalm.id</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #a8d8ea, #dcedc1);">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Telepon</h4>
+                                <p>+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #fcbad3, #ffd3b6);">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Alamat</h4>
+                                <p>Jakarta, Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #aa96da, #fcbad3);">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Jam Operasional</h4>
+                                <p>Senin - Jumat, 08:00 - 20:00 WIB</p>
+                            </div>
+                        </div>
+
+                        <div class="emergency-numbers">
+                            <h4><i class="fas fa-phone-alt"></i> Nomor Darurat</h4>
+                            <p>Jika kamu atau seseorang yang kamu kenal dalam krisis, hubungi:</p>
+                            <div class="emergency-list">
+                                <div class="emergency-item">
+                                    <strong>Into The Light Indonesia</strong>
+                                    <span>0811-3855-477</span>
+                                </div>
+                                <div class="emergency-item">
+                                    <strong>SEJIWA Foundation</strong>
+                                    <span>0811-1336-337</span>
+                                </div>
+                                <div class="emergency-item">
+                                    <strong>Layanan Darurat</strong>
+                                    <span>112</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <h3>Kirim Pesan</h3>
+                        <form id="contactForm" onsubmit="submitContact(event)">
+                            <div class="form-group">
+                                <label for="contactName">Nama Lengkap</label>
+                                <input type="text" id="contactName" required placeholder="Masukkan nama lengkap">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" required placeholder="Masukkan email">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subjek</label>
+                                <select id="contactSubject" required>
+                                    <option value="">Pilih subjek</option>
+                                    <option value="pertanyaan">Pertanyaan Umum</option>
+                                    <option value="fitur">Saran Fitur</option>
+                                    <option value="bug">Laporan Bug</option>
+                                    <option value="kerjasama">Kerjasama</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Pesan</label>
+                                <textarea id="contactMessage" rows="5" required placeholder="Tulis pesanmu di sini..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Kirim Pesan
+                            </button>
+                        </form>
+                        <div class="form-response" id="contactFormResponse"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== MODALS ===================== -->
+
+    <!-- Emergency Modal -->
+    <div class="modal-overlay" id="emergencyModal">
+        <div class="modal emergency-modal">
+            <button class="modal-close" onclick="closeModal('emergencyModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-header emergency-header">
+                <i class="fas fa-phone-alt"></i>
+                <h2>Nomor Darurat</h2>
+            </div>
+            <div class="modal-body">
+                <p>Jika kamu atau seseorang yang kamu kenal dalam krisis, segera hubungi:</p>
+                <div class="emergency-cards">
+                    <a href="tel:112" class="emergency-card">
+                        <i class="fas fa-ambulance"></i>
+                        <div>
+                            <strong>Darurat Umum</strong>
+                            <span>112</span>
+                        </div>
+                    </a>
+                    <a href="tel:08113855477" class="emergency-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <div>
+                            <strong>Into The Light</strong>
+                            <span>0811-3855-477</span>
+                        </div>
+                    </a>
+                    <a href="tel:08111336337" class="emergency-card">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <strong>SEJIWA</strong>
+                            <span>0811-1336-337</span>
+                        </div>
+                    </a>
+                    <a href="tel:119" class="emergency-card">
+                        <i class="fas fa-hospital"></i>
+                        <div>
+                            <strong>Ambulans</strong>
+                            <span>119</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="emergency-message">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Kamu tidak sendirian. Ada orang-orang yang siap membantumu. Jangan ragu untuk menghubungi salah satu nomor di atas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Modal -->
+    <div class="modal-overlay" id="resourceModal">
+        <div class="modal resource-modal">
+            <button class="modal-close" onclick="closeModal('resourceModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 id="resourceModalTitle">Judul Artikel</h2>
+            </div>
+            <div class="modal-body" id="resourceModalBody">
+                <p>Konten artikel akan muncul di sini.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Journal Detail Modal -->
+    <div class="modal-overlay" id="journalDetailModal">
+        <div class="modal journal-modal">
+            <button class="modal-close" onclick="closeModal('journalDetailModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 id="journalModalTitle">Detail Jurnal</h2>
+            </div>
+            <div class="modal-body" id="journalModalBody">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo" onclick="navigateTo('home')">
+                        <i class="fas fa-spa"></i>
+                        <span>MindCalm</span>
+                    </a>
+                    <p>Teman perjalanan kesehatan mentalmu. Bersama menuju kehidupan yang lebih tenang dan bermakna.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home')">Beranda</a></li>
+                        <li><a href="#" onclick="navigateTo('about')">Tentang</a></li>
+                        <li><a href="#" onclick="navigateTo('features')">Fitur</a></li>
+                        <li><a href="#" onclick="navigateTo('resources')">Sumber</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Fitur</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('mood')">Mood Tracker</a></li>
+                        <li><a href="#" onclick="navigateTo('breathing')">Pernapasan</a></li>
+                        <li><a href="#" onclick="navigateTo('journal')">Jurnal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('contact')">Hubungi Kami</a></li>
+                        <li><a href="#" onclick="showEmergencyModal()">Darurat</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MindCalm. Dibuat dengan <i class="fas fa-heart" style="color: #fcbad3;"></i> untuk kesehatan mental Indonesia.</p>
+                <p class="footer-disclaimer">⚠️ MindCalm bukan pengganti profesional medis. Jika dalam krisis, hubungi nomor darurat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="logic.js"></script>
+</body>
+</html>
